@@ -1,0 +1,9 @@
+services:
+  cannery:
+    image: 
+shibaobun/cannery
+:
+1.5.7
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai

@@ -1,0 +1,13 @@
+{
+  "name": "Cannery",
+  "source": "https://cannery.app",
+  "docker_image": "shibaobun/cannery:1.5.7",
+  "version": "1.5.7",
+  "repository": "https://github.com/waskevin/tnas-app-cannery",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "Cannery container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
