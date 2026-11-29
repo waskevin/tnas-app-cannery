@@ -4,3 +4,31 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      HOST: ${HOST:-localhost}
+      PORT: 4000
+      DATABASE_URL: ecto://postgres:${POSTGRES_PASSWORD:-cannery-db-password}@db:5432/cannery
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-cannery-development-key-change-before-public-use-012345678901234567890123456789}
+      CLOAK_KEY: ${CLOAK_KEY:-NKjrTgJK09/jwlTqbbqIPJnAaaNqRcf5vkk6pbSdbfU=}
+      REGISTRATION: ${REGISTRATION:-invite}
+      ECTO_IPV6: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "10120:4000"
+    volumes:
+      - ./uploads:/var/cannery/uploads
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cannery-db-password}
+      POSTGRES_DB: cannery
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cannery"]
+      interval: 10s
+      timeout: 5s
+      retries: 12

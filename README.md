@@ -19,19 +19,20 @@ Cannery 是一个可在自有 NAS 上运行的容器应用。
 
 镜像版本固定为 1.5.7，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
-## Docker 运行示例
+## Docker Compose 运行示例
 
 ```bash
-docker run -d --name cannery --restart unless-stopped -e TZ=Asia/Shanghai shibaobun/cannery:1.5.7
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Cannery 官方 Docker 部署需要 PostgreSQL，应用容器监听 4000，TOS 映射为 10120。首次访问后按页面创建管理员；默认注册策略为邀请制。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
-- 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
-- 数据卷使用持久化目录，卸载时按用户选择保留或删除。
+- `./pg_data` 持久化 PostgreSQL 数据。
+- `./uploads` 持久化附件上传目录。
+- `POSTGRES_PASSWORD`、`SECRET_KEY_BASE` 和 `HOST` 可通过环境变量覆盖；示例默认值仅用于首次本地预检，不应作为公网生产密钥。
+- 不在仓库、镜像或 compose 文件中写入真实密码、令牌和私钥。
 
 ## 合规与维护
 
