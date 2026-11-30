@@ -46,7 +46,6 @@ Cannery 官方 Docker 部署需要 PostgreSQL，应用容器监听 4000，TOS �
 - 上游：https://cannery.app
 - 镜像：https://hub.docker.com/r/shibaobun/cannery
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
